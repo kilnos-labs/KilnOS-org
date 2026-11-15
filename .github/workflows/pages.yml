@@ -1,0 +1,54 @@
+# kilnos.org: build the site with the current Kiln OS docs and publish it
+# with GitHub Pages (Settings > Pages > Source: GitHub Actions; custom
+# domain kilnos.org, public/CNAME).
+name: Website
+
+on:
+  push:
+    branches: [main]
+  # the docs live in djvalic/kiln-os: rebuild daily to pick up changes
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiln OS docs
+        uses: actions/checkout@v4
+        with:
+          repository: djvalic/kiln-os
+          path: kiln-os
+          sparse-checkout: |
+            docs
+            README.md
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

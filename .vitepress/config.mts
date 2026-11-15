@@ -1,0 +1,92 @@
+import { defineConfig } from 'vitepress'
+import sidebar from './sidebar.json' with { type: 'json' }
+
+const GITHUB = 'https://github.com/djvalic/kiln-os'
+
+// A few token colours of the two code themes are below 4.5:1 on the code
+// background (WCAG 1.4.3). Swap just those for darker (light theme) or
+// lighter (dark theme) versions of the same hue.
+const SWAP: Record<string, string> = {
+  '--shiki-light:#D73A49': '--shiki-light:#B31D28',
+  '--shiki-light:#E36209': '--shiki-light:#A63C00',
+  '--shiki-light:#6A737D': '--shiki-light:#57606A',
+  '--shiki-dark:#616E88': '--shiki-dark:#A8B1C4',
+}
+const contrast = {
+  name: 'kiln-contrast',
+  span(node: { properties: Record<string, unknown> }) {
+    const style = node.properties.style
+    if (typeof style !== 'string') return
+    node.properties.style = style.replace(/--shiki-(light|dark):#[0-9A-Fa-f]{6}/g, (m) => SWAP[m.replace(/#\w+$/, (h) => h.toUpperCase())] ?? m)
+  },
+}
+const description =
+  'Kiln OS is open firmware for the Flashforge Adventurer 5X: mainline Klipper, Fluidd and a touch screen, with a recovery system.'
+
+export default defineConfig({
+  lang: 'en-US',
+  title: 'Kiln OS',
+  titleTemplate: ':title | Kiln OS',
+  description,
+  cleanUrls: true,
+  lastUpdated: false,
+  srcExclude: ['README.md', 'scripts/**', 'kiln-os/**'],
+  sitemap: { hostname: 'https://kilnos.org' },
+  // the local search index is the one large chunk; it loads only when
+  // search is opened
+  vite: { build: { chunkSizeWarningLimit: 700 } },
+
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/kiln-mark.svg' }],
+    ['meta', { name: 'theme-color', content: '#2E3440' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: 'Kiln OS' }],
+    ['meta', { property: 'og:title', content: 'Kiln OS: open firmware for the Flashforge AD5X' }],
+    ['meta', { property: 'og:description', content: description }],
+    ['meta', { property: 'og:url', content: 'https://kilnos.org/' }],
+  ],
+
+  markdown: {
+    theme: { light: 'github-light', dark: 'nord' },
+    codeTransformers: [contrast],
+  },
+
+  themeConfig: {
+    logo: { src: '/kiln-mark.svg', alt: '' },
+    siteTitle: 'Kiln OS',
+
+    nav: [
+      { text: 'Install', link: '/docs/install', activeMatch: '^/docs/install' },
+      { text: 'Docs', link: '/docs/', activeMatch: '^/docs/(?!install)' },
+      { text: 'Plugins', link: '/docs/plugins', activeMatch: '^/docs/plugin' },
+      { text: 'Releases', link: `${GITHUB}/releases` },
+    ],
+
+    sidebar: { '/docs/': sidebar },
+
+    socialLinks: [{ icon: 'github', link: GITHUB, ariaLabel: 'Kiln OS on GitHub' }],
+
+    search: { provider: 'local' },
+
+    editLink: {
+      // serialized into the client bundle: no outside variables
+      pattern: ({ filePath }) =>
+        'https://github.com/djvalic/kiln-os/blob/main/' +
+        (filePath === 'docs/index.md' ? 'docs/README.md' : filePath),
+      text: 'View this page on GitHub',
+    },
+
+    outline: { level: [2, 3], label: 'On this page' },
+    docFooter: { prev: 'Previous page', next: 'Next page' },
+    returnToTopLabel: 'Back to top',
+    sidebarMenuLabel: 'Pages',
+    darkModeSwitchLabel: 'Dark mode',
+    externalLinkIcon: true,
+
+    footer: {
+      message:
+        'Free software under the GNU GPL v3, provided as is, without warranty: use at your own risk. Not affiliated with or endorsed by Flashforge; “Flashforge” and “Adventurer 5X” are their trademarks.',
+      copyright: 'Kiln OS contributors',
+    },
+  },
+})

@@ -1,0 +1,141 @@
+/*
+ * Kiln OS brand on VitePress's default theme. Colours from the logo
+ * (docs/brand: Nord's polar night, frost and snow); type from the
+ * wordmark's Fira family, self-hosted (no font CDN). Every text colour is
+ * checked against its background for WCAG 2.2 AA (4.5:1, large text 3:1).
+ */
+
+:root {
+  --kiln-night: #2e3440;
+  --kiln-night-deep: #242933;
+  --kiln-night-raised: #3b4252;
+  --kiln-snow: #eceff4;
+  --kiln-snow-dim: #d8dee9;
+  --kiln-frost: #88c0d0;
+  --kiln-frost-ink: #1f5f7a;
+  --kiln-paper: #f7f9fb;
+  --kiln-paper-sunk: #eceff4;
+
+  --vp-font-family-base: 'Fira Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --vp-font-family-mono: 'Fira Code', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --kiln-font-display: 'Fira Sans Extra Condensed', 'Fira Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* light */
+  --vp-c-bg: var(--kiln-paper);
+  --vp-c-bg-alt: #eef2f6;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #e6ebf1;
+  --vp-c-text-1: #2e3440;
+  --vp-c-text-2: #434c5e;
+  --vp-c-text-3: #5a6478;
+  --vp-c-divider: #d3dae3;
+  --vp-c-gutter: #d3dae3;
+  --vp-c-border: #b9c3cf;
+
+  --vp-c-brand-1: var(--kiln-frost-ink);
+  --vp-c-brand-2: #18506a;
+  --vp-c-brand-3: var(--kiln-frost-ink);
+  --vp-c-brand-soft: rgba(31, 95, 122, 0.12);
+
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-bg: var(--kiln-frost-ink);
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-hover-bg: #18506a;
+  --vp-button-brand-active-bg: #133f54;
+
+  --vp-home-hero-name-color: var(--vp-c-text-1);
+  --kiln-focus: #1f5f7a;
+}
+
+.dark {
+  --vp-c-bg: var(--kiln-night);
+  --vp-c-bg-alt: var(--kiln-night-deep);
+  --vp-c-bg-elv: var(--kiln-night-raised);
+  --vp-c-bg-soft: var(--kiln-night-raised);
+  --vp-c-text-1: var(--kiln-snow);
+  --vp-c-text-2: var(--kiln-snow-dim);
+  --vp-c-text-3: #b4bccb;
+  --vp-c-divider: #434c5e;
+  --vp-c-gutter: #1d2129;
+  --vp-c-border: #5a6478;
+
+  --vp-c-brand-1: var(--kiln-frost);
+  --vp-c-brand-2: #a3d0dc;
+  --vp-c-brand-3: var(--kiln-frost);
+  --vp-c-brand-soft: rgba(136, 192, 208, 0.16);
+
+  --vp-button-brand-text: var(--kiln-night-deep);
+  --vp-button-brand-bg: var(--kiln-frost);
+  --vp-button-brand-hover-text: var(--kiln-night-deep);
+  --vp-button-brand-hover-bg: #a3d0dc;
+  --vp-button-brand-active-bg: #b8dbe5;
+
+  --kiln-focus: #88c0d0;
+  /* frost is 4.45:1 on striped table rows; one step lighter passes */
+  --vp-code-color: #a3d0dc;
+}
+
+/* Keyboard focus: always visible, 3 px, never only a colour change */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--kiln-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Links in running text are underlined, not told apart by colour alone */
+.vp-doc a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+.vp-doc a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Headings in the docs: the wordmark's condensed face */
+.vp-doc h1,
+.vp-doc h2 {
+  font-family: var(--kiln-font-display);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.vp-doc h1 {
+  font-size: 2.6rem;
+  line-height: 1.1;
+}
+.vp-doc h2 {
+  font-size: 1.85rem;
+  line-height: 1.2;
+  border-top-color: var(--vp-c-divider);
+}
+
+/* Body measure: long lines in the docs stay under ~75 characters */
+.vp-doc p,
+.vp-doc li {
+  max-width: 72ch;
+}
+
+.VPNavBarTitle .title {
+  font-family: var(--kiln-font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.01em;
+}
+
+/* The search button's key hint (Ctrl K / ⌘ K) differs by platform, so it
+   can't be in the button's accessible name: shown, it would make the
+   visible label differ from the name (WCAG 2.5.3). The shortcut works. */
+.DocSearch-Button .DocSearch-Button-Keys {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
