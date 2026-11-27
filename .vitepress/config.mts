@@ -21,7 +21,7 @@ const contrast = {
   },
 }
 const description =
-  'Kiln OS is open firmware for the Flashforge Adventurer 5X: mainline Klipper, Fluidd and a touch screen, with a recovery system.'
+  'Kiln OS is open firmware for the Flashforge Adventurer 5X: mainline Klipper, Fluidd and a modern touch screen, with a recovery system always on board. An independent community project, not affiliated with Flashforge.'
 
 export default defineConfig({
   lang: 'en-US',
@@ -37,7 +37,9 @@ export default defineConfig({
   vite: { build: { chunkSizeWarningLimit: 700 } },
 
   head: [
+    ['link', { rel: 'icon', href: '/favicon.ico', sizes: '48x48' }],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/kiln-mark.svg' }],
+    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
     ['meta', { name: 'theme-color', content: '#2E3440' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'Kiln OS' }],
@@ -85,7 +87,7 @@ export default defineConfig({
 
     footer: {
       message:
-        'Free software under the GNU GPL v3, provided as is, without warranty: use at your own risk. Not affiliated with or endorsed by Flashforge; “Flashforge” and “Adventurer 5X” are their trademarks.',
+        'Kiln OS is an independent community project. It is not affiliated with, endorsed by or sponsored by Flashforge. “Flashforge” and “Adventurer 5X” are trademarks of their owner, used here only to name the printer Kiln OS runs on. Free software under the GNU GPL v3, provided as is, without warranty: use at your own risk.',
       copyright: 'Kiln OS contributors',
     },
   },

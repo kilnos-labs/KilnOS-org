@@ -23,7 +23,7 @@
       </div>
     </div>
     <figcaption>
-      The printer's own storage holds two systems. Updates are written by the one that isn't running.
+      Two systems, one printer. Each one updates the other, never itself, and your data stays where it is.
     </figcaption>
   </figure>
 </template>
