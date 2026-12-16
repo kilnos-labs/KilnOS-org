@@ -23,12 +23,12 @@ const repo = path.resolve(
     (fs.existsSync(path.join(site, 'kiln-os', 'docs')) ? path.join(site, 'kiln-os') : path.join(site, '..')),
 )
 if (!fs.existsSync(path.join(repo, 'docs', 'README.md'))) {
-  console.error(`sync-docs: no Kiln OS docs in ${repo}. Clone them first:\n  git clone --depth 1 https://github.com/djvalic/kiln-os kiln-os`)
+  console.error(`sync-docs: no Kiln OS docs in ${repo}. Clone them first:\n  git clone --depth 1 https://github.com/kilnos-labs/kiln-os kiln-os`)
   process.exit(1)
 }
 const src = path.join(repo, 'docs')
 const out = path.join(site, 'docs')
-const GITHUB = 'https://github.com/djvalic/kiln-os'
+const GITHUB = 'https://github.com/kilnos-labs/kiln-os'
 const ref = process.env.KILN_OS_REF || 'main'
 
 // HTML the docs may use on purpose; any other <word> in text is escaped
@@ -74,9 +74,12 @@ function convert(text, from) {
       return line
     }
     if (fence) return line
-    // split on inline code; only the text parts change
+    // split on inline code; only the text parts change. In a table row a
+    // "|" inside code would still end the cell (GFM), and the rest of the
+    // code would reach Vue as text: escape it
+    const row = /^\s*\|/.test(line)
     return line.split(/(`+[^`]*`+)/).map((part, i) => {
-      if (i % 2) return part
+      if (i % 2) return row ? part.replace(/(?<!\\)\|/g, '\\|') : part
       part = part.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)\)/g, (m, bang, label, target) => {
         const t = rewriteLink(target, from)
         if (t === null) return bang ? '' : label
