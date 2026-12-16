@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 import sidebar from './sidebar.json' with { type: 'json' }
 
-const GITHUB = 'https://github.com/djvalic/kiln-os'
+const GITHUB = 'https://github.com/kilnos-labs/kiln-os'
 
 // A few token colours of the two code themes are below 4.5:1 on the code
 // background (WCAG 1.4.3). Swap just those for darker (light theme) or
@@ -21,7 +21,7 @@ const contrast = {
   },
 }
 const description =
-  'Kiln OS is open firmware for the Flashforge Adventurer 5X: mainline Klipper, Fluidd and a modern touch screen, with a recovery system always on board. An independent community project, not affiliated with Flashforge.'
+  'Kiln OS is an open operating system for 3D printers: mainline Klipper, Fluidd and a modern touch screen, with a recovery system always on board. Released for the Flashforge Adventurer 5X; more printers are on the way. An independent community project, not affiliated with any printer maker.'
 
 export default defineConfig({
   lang: 'en-US',
@@ -43,7 +43,7 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#2E3440' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'Kiln OS' }],
-    ['meta', { property: 'og:title', content: 'Kiln OS: open firmware for the Flashforge AD5X' }],
+    ['meta', { property: 'og:title', content: 'Kiln OS: a whole open system for your 3D printer' }],
     ['meta', { property: 'og:description', content: description }],
     ['meta', { property: 'og:url', content: 'https://kilnos.org/' }],
   ],
@@ -66,14 +66,17 @@ export default defineConfig({
 
     sidebar: { '/docs/': sidebar },
 
-    socialLinks: [{ icon: 'github', link: GITHUB, ariaLabel: 'Kiln OS on GitHub' }],
+    socialLinks: [
+      { icon: 'github', link: GITHUB, ariaLabel: 'Kiln OS on GitHub' },
+      { icon: 'discord', link: 'https://discord.gg/nyAj7VY9Eh', ariaLabel: 'Kiln OS on Discord' },
+    ],
 
     search: { provider: 'local' },
 
     editLink: {
       // serialized into the client bundle: no outside variables
       pattern: ({ filePath }) =>
-        'https://github.com/djvalic/kiln-os/blob/main/' +
+        'https://github.com/kilnos-labs/kiln-os/blob/main/' +
         (filePath === 'docs/index.md' ? 'docs/README.md' : filePath),
       text: 'View this page on GitHub',
     },
@@ -87,7 +90,7 @@ export default defineConfig({
 
     footer: {
       message:
-        'Kiln OS is an independent community project. It is not affiliated with, endorsed by or sponsored by Flashforge. “Flashforge” and “Adventurer 5X” are trademarks of their owner, used here only to name the printer Kiln OS runs on. Free software under the GNU GPL v3, provided as is, without warranty: use at your own risk.',
+        'Kiln OS is an independent community project. It is not affiliated with, endorsed by or sponsored by Flashforge, Elegoo or any other printer maker. Their names and their printers’ names are trademarks of their owners, used here only to name the printers Kiln OS runs on. Free software under the GNU GPL v3, provided as is, without warranty: use at your own risk.',
       copyright: 'Kiln OS contributors',
     },
   },

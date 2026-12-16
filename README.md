@@ -1,16 +1,17 @@
 # kilnos.org
 
-The website of [Kiln OS](https://github.com/djvalic/kiln-os), open firmware
-for the Flashforge Adventurer 5X: a VitePress site (Vue) with a home page of
-its own and the Kiln OS documentation.
+The website of [Kiln OS](https://github.com/kilnos-labs/kiln-os), an open
+operating system for 3D printers (released for the Flashforge Adventurer 5X;
+the Creator 5 and the Elegoo Neptune 4 Max are experimental): a VitePress
+site (Vue) with a home page of its own and the Kiln OS documentation.
 
 The documentation is not kept here. It is Kiln OS's `docs/`, copied in at
 build time by `scripts/sync-docs.mjs`: links to files outside `docs/` go to
 GitHub, and the sidebar follows `docs/README.md`. Fix the docs in
-djvalic/kiln-os.
+kilnos-labs/kiln-os.
 
 ```
-git clone --depth 1 https://github.com/djvalic/kiln-os kiln-os
+git clone --depth 1 https://github.com/kilnos-labs/kiln-os kiln-os
 npm ci
 npm run dev       # http://localhost:5173, live reload
 npm run build     # .vitepress/dist
@@ -30,5 +31,5 @@ status, which asks GitHub's API in the browser. Every text colour meets WCAG
 2.2 AA (4.5:1) in both themes; code-theme colours below that are swapped at
 build time (`config.mts`, `SWAP`).
 
-Not affiliated with or endorsed by Flashforge. "Flashforge" and
-"Adventurer 5X" are their trademarks.
+Not affiliated with or endorsed by Flashforge, Elegoo or any other printer
+maker. Their names and their printers' names are their trademarks.

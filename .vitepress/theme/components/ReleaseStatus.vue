@@ -12,7 +12,7 @@ interface Release {
   draft: boolean
 }
 
-const RELEASES = 'https://github.com/djvalic/kiln-os/releases'
+const RELEASES = 'https://github.com/kilnos-labs/kiln-os/releases'
 const stable = ref<Release | null>(null)
 const candidate = ref<Release | null>(null)
 
@@ -21,7 +21,7 @@ const date = (iso: string) =>
 
 onMounted(async () => {
   try {
-    const r = await fetch('https://api.github.com/repos/djvalic/kiln-os/releases?per_page=30', {
+    const r = await fetch('https://api.github.com/repos/kilnos-labs/kiln-os/releases?per_page=30', {
       headers: { Accept: 'application/vnd.github+json' },
     })
     if (!r.ok) return

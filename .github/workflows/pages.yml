@@ -6,7 +6,7 @@ name: Website
 on:
   push:
     branches: [main]
-  # the docs live in djvalic/kiln-os: rebuild daily to pick up changes
+  # the docs live in kilnos-labs/kiln-os: rebuild daily to pick up changes
   schedule:
     - cron: '17 5 * * *'
   workflow_dispatch:
@@ -28,7 +28,7 @@ jobs:
       - name: Kiln OS docs
         uses: actions/checkout@v4
         with:
-          repository: djvalic/kiln-os
+          repository: kilnos-labs/kiln-os
           path: kiln-os
           sparse-checkout: |
             docs

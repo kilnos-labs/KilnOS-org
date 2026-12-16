@@ -2,68 +2,69 @@
 import { withBase } from 'vitepress'
 import KilnRing from './KilnRing.vue'
 import ReleaseStatus from './ReleaseStatus.vue'
-import SlotDiagram from './SlotDiagram.vue'
 
-const layers = [
-  { name: 'Touch screen and web interface', state: 'HelixScreen, Fluidd and Moonraker', open: true },
-  { name: 'Klipper', state: 'Mainline, on the host', open: true },
-  { name: 'Printer and toolhead boards', state: 'Mainline Klipper firmware, built from source', open: true },
-  { name: 'Linux kernel', state: 'Kiln’s own, built from source', open: true },
-  { name: 'Recovery system and updater', state: 'Kiln’s own', open: true },
-  { name: 'Boot loader', state: 'Flashforge’s starts the printer by default. Kiln’s mainline U-Boot is an opt-in', open: false },
-  { name: 'IFS firmware', state: 'Flashforge’s today. Open Klipper firmware is in the works', open: false },
+const GITHUB = 'https://github.com/kilnos-labs/kiln-os'
+const DEV = `${GITHUB}/blob/development/docs`
+
+const printers = [
+  {
+    name: 'Flashforge Adventurer 5X',
+    status: 'Official',
+    text: 'Stable releases, updates and a way back to stock.',
+    link: { href: withBase('/docs/install'), label: 'Install guide' },
+  },
+  {
+    name: 'Flashforge Creator 5 and 5 Pro',
+    status: 'Experimental',
+    text: 'Printing with all four tools on a test printer. No install files yet.',
+    link: { href: `${DEV}/creator5/README.md`, label: 'Port notes' },
+  },
+  {
+    name: 'Elegoo Neptune 4 Max',
+    status: 'Experimental',
+    text: 'Running on a test printer. No install files yet.',
+    link: { href: `${DEV}/neptune4max/README.md`, label: 'Port notes' },
+  },
 ]
 const changes = [
   {
     title: 'Mainline Klipper, top to bottom',
-    text: 'The printer and both of its boards run current mainline Klipper, not a 2024 fork. Kiln OS flashes the boards for you and runs its own Linux kernel, built from source.',
+    text: 'The host and both boards run current mainline Klipper, and Kiln OS flashes the boards for you.',
   },
   {
     title: 'Updates in a click',
-    text: 'New releases show up in Fluidd’s update manager. Click update, and a few minutes later you’re on the new version. Klipper and Moonraker get tested updates between releases too.',
+    text: 'New releases install from Fluidd or the touch screen in a few minutes.',
   },
   {
-    title: 'Print starts that fit the print',
-    text: 'Each print meshes only the area it uses and lays a prime line right in front of your parts. From a cold bed it waits for the plate to settle, for a soak time you can measure on your own printer.',
-  },
-  {
-    title: 'Colour changes, your way',
-    text: 'Tune swaps for your filaments, measure how much flush a colour change really needs, and turn on a sensor-checked purge that uses far less filament. Prefer stock behaviour? It’s the default.',
+    title: 'A spare system on board',
+    text: 'A recovery system installs updates and takes over if a start fails. Your stock firmware is saved for the day you want it back.',
   },
   {
     title: 'Guided setup',
-    text: 'On first start the touch screen walks you through it all: touch calibration, nozzle, PID, bed mesh, input shaper, your IFS spools, the purge box and a first-layer test.',
+    text: 'The touch screen walks you through calibration and a first-layer test.',
   },
   {
-    title: 'Cameras and sound',
-    text: 'Stream up to two USB cameras to Fluidd. The speaker plays chimes on print events, M300 tones and your own MIDI files.',
+    title: 'Color changes, your way',
+    text: 'Tune swaps, measure the flush you really need and purge less filament. Stock behavior stays the default.',
   },
   {
     title: 'Coming from zMod?',
-    text: 'Your zMod and Bambufy slicer profiles keep printing as they are, and Kiln OS picks up your zMod plugin settings on its first start.',
-  },
-  {
-    title: 'Nothing of Flashforge’s inside',
-    text: 'Kiln OS ships no Flashforge files. What it needs from stock is copied from your own printer during install, and your stock firmware is kept for the day you want it back.',
+    text: 'Your zMod and Bambufy slicer profiles keep printing as they are.',
   },
 ]
+const layers = [
+  { name: 'Touch screen and web interface', state: 'HelixScreen, Fluidd and Moonraker', open: true },
+  { name: 'Klipper', state: 'Mainline, on the host and the boards', open: true },
+  { name: 'Linux kernel', state: 'Kiln’s own, built from source', open: true },
+  { name: 'Recovery system and updater', state: 'Kiln’s own', open: true },
+  { name: 'Boot loader', state: 'Flashforge’s by default; Kiln’s mainline U-Boot is opt-in', open: false },
+  { name: 'IFS firmware', state: 'Flashforge’s; Klipper firmware is in development', open: false },
+]
 const steps = [
-  {
-    title: 'Save your configs',
-    text: 'Kiln OS starts with a fresh Klipper configuration. To keep yours, download the config folder from Fluidd or Mainsail first.',
-  },
-  {
-    title: 'Prepare a USB stick',
-    text: 'Unzip kiln-os-<version>-install.zip onto a FAT32 stick. 256 MB is enough; give it 2 GB and the installer backs up your printer too.',
-  },
-  {
-    title: 'Power on with the stick in',
-    text: 'The stock firmware finds the installer and runs it. The screen counts through six steps. Leave the printer on.',
-  },
-  {
-    title: 'Say hello to Kiln OS',
-    text: 'At “Done, restarting”, take the stick out. If the screen asks, switch the printer off and on. The setup wizard takes it from there.',
-  },
+  { title: 'Save your configs', text: 'Download your config folder from Fluidd or Mainsail if you want to keep it.' },
+  { title: 'Prepare a USB stick', text: 'Unzip the install file onto a FAT32 stick.' },
+  { title: 'Power on with the stick in', text: 'The installer runs by itself. Leave the printer on.' },
+  { title: 'Say hello to Kiln OS', text: 'At “Done, restarting”, take the stick out. The setup wizard takes it from there.' },
 ]
 </script>
 
@@ -71,116 +72,44 @@ const steps = [
   <main id="main" class="home">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-text">
-        <h1 id="hero-title">A whole open system for the Adventurer 5X</h1>
+        <h1 id="hero-title">A whole open system for your 3D printer</h1>
         <p class="lede">
-          Kiln OS isn’t a mod on top of Flashforge’s software. It replaces all of it, from the
-          kernel to the touch screen, so community plugins have solid ground to build on.
+          Kiln OS replaces your printer’s stock software, from the kernel to the touch screen, with
+          mainline Klipper, Fluidd and HelixScreen. It’s built in the open by a community of printer owners.
         </p>
         <div class="actions">
-          <a class="btn primary" :href="withBase('/docs/install')">Install Kiln OS</a>
-          <a class="btn secondary" :href="withBase('/docs/')">Read the documentation</a>
+          <a class="btn primary" :href="withBase('/docs/install')">Install on an AD5X</a>
+          <a class="btn secondary" href="#printers-title">See all printers</a>
         </div>
         <ReleaseStatus />
         <p class="independent">
-          An independent community project. Not made by, affiliated with or endorsed by Flashforge.
-          Installing this OS will likely void your warranty. Use at your own risk.
+          An independent community project, not affiliated with or endorsed by any printer maker.
         </p>
       </div>
       <KilnRing class="hero-ring" />
     </section>
 
-    <section class="band platform" aria-labelledby="platform-title">
+    <section class="band alt" aria-labelledby="printers-title">
       <div class="wrap">
-        <div class="two top">
-          <div>
-            <h2 id="platform-title">Why it’s not a mod</h2>
-            <p>
-              A mod adds to the firmware your printer came with, and has to work around whatever
-              is underneath. Kiln OS starts from an empty page: the kernel, the board firmware,
-              Klipper, the screen, the updater and the recovery system are all built together, in
-              the open.
-            </p>
-            <p>
-              That full creative control is the point. Plugins can go deep, even replacing how the
-              IFS is driven, and still fit cleanly into the rest of the system.
-            </p>
-          </div>
-          <dl class="pillars">
-            <div>
-              <dt>A plugin API that holds still</dt>
-              <dd>Plugins say which API they were written for. Every 1.x release keeps it, so a plugin made for 1.0 keeps loading.</dd>
-            </div>
-            <div>
-              <dt>Plugins that know about each other</dt>
-              <dd>A plugin can declare what it conflicts with, or that it drives the IFS, and Kiln OS won’t load a clashing pair.</dd>
-            </div>
-            <div>
-              <dt>Updates that leave plugins alone</dt>
-              <dd>An update replaces the system image. Your plugins, configs and prints live on their own partition and stay put.</dd>
-            </div>
-            <div>
-              <dt>A tested catalog, and room for yours</dt>
-              <dd>Notifications, timelapse and Spoolman install from the touch screen and are tested with each release. A template, offline tests and a checker get your own started.</dd>
-            </div>
-          </dl>
-        </div>
-        <ul class="kept links">
-          <li><a :href="withBase('/docs/plugins')">Browse the plugins</a></li>
-          <li><a :href="withBase('/docs/plugin-first')">Write your first plugin</a></li>
-          <li><a :href="withBase('/docs/plugin-api')">The plugin API</a></li>
-          <li><a :href="withBase('/docs/stability')">What stays the same in 1.x</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="band open" aria-labelledby="open-title">
-      <div class="wrap two top">
-        <div>
-          <h2 id="open-title">The peace of mind of open source</h2>
-          <p>
-            Everything Kiln OS ships is open source. You can read what your printer is doing, change
-            it, and keep it running long after anyone stops shipping updates. No black boxes to
-            trust, no lock-in.
-          </p>
-          <p>
-            Two pieces still come from Flashforge: the boot loader that starts the printer and the
-            firmware inside the IFS. Open replacements for both are on their way, and Kiln’s own
-            boot loader, built on mainline U-Boot, is already an option.
-          </p>
-          <p><a class="more" :href="withBase('/docs/own-boot-loader')">About Kiln’s own boot loader</a></p>
-        </div>
-        <ul class="layers" aria-label="What runs on the printer, and whether it is open source">
-          <li v-for="l in layers" :key="l.name" :class="{ pending: !l.open }">
-            <span class="badge">{{ l.open ? 'Open' : 'In progress' }}</span>
-            <strong>{{ l.name }}</strong>
-            <span class="state">{{ l.state }}</span>
+        <h2 id="printers-title">Printers</h2>
+        <ul class="printers">
+          <li v-for="p in printers" :key="p.name">
+            <h3>{{ p.name }}</h3>
+            <p class="status">{{ p.status }}</p>
+            <p>{{ p.text }}</p>
+            <a class="more" :href="p.link.href">{{ p.link.label }}<span class="sr-only"> for the {{ p.name }}</span></a>
           </li>
         </ul>
+        <p>
+          Experimental ports aren’t ready for a printer you rely on. Own a printer that isn’t here?
+          <a class="more" :href="`${DEV}/devices.md`">Bring Kiln OS to it with us</a>.
+        </p>
       </div>
     </section>
 
-    <section class="band slots" aria-labelledby="slots-title">
-      <div class="wrap two">
-        <div>
-          <h2 id="slots-title">A spare system, always on board</h2>
-          <p>
-            Your AD5X has two system slots. Kiln OS lives in one and a small recovery system in the
-            other, so updates are installed from recovery, never over the system you print with.
-          </p>
-          <p>
-            If Kiln OS ever fails to start, the next power cycle brings you to recovery. Your stock
-            firmware is saved at install, and Return to Flashforge firmware in the settings puts it
-            back.
-          </p>
-          <p><a class="more" :href="withBase('/docs/recovery-os')">How the recovery system works</a></p>
-        </div>
-        <SlotDiagram />
-      </div>
-    </section>
-
-    <section class="band changes-band" aria-labelledby="changes-title">
+    <section class="band" aria-labelledby="changes-title">
       <div class="wrap">
-        <h2 id="changes-title">What you get</h2>
+        <h2 id="changes-title">What you get on the AD5X</h2>
         <dl class="changes">
           <div v-for="c in changes" :key="c.title">
             <dt>{{ c.title }}</dt>
@@ -193,16 +122,50 @@ const steps = [
       </div>
     </section>
 
-    <section class="band install" aria-labelledby="install-title">
+    <section class="band alt" aria-labelledby="plugins-title">
+      <div class="wrap two">
+        <div>
+          <h2 id="plugins-title">Built for plugins</h2>
+          <p>
+            Notifications, timelapse, Spoolman, Happy Hare and more install from the touch screen.
+            The plugin API stays the same through every 1.x release, and updates leave your
+            plugins, configs and prints alone.
+          </p>
+        </div>
+        <ul class="kept">
+          <li><a :href="withBase('/docs/plugins')">Browse the plugins</a></li>
+          <li><a :href="withBase('/docs/plugin-first')">Write your first plugin</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="open-title">
+      <div class="wrap two top">
+        <div>
+          <h2 id="open-title">Open, top to bottom</h2>
+          <p>
+            Everything Kiln OS ships is open source, so you can see what your printer does and
+            change it. On the AD5X, two pieces still come from Flashforge, and open ones are on the way.
+          </p>
+        </div>
+        <ul class="layers" aria-label="What runs on the AD5X, and whether it is open source">
+          <li v-for="l in layers" :key="l.name" :class="{ pending: !l.open }">
+            <span class="badge">{{ l.open ? 'Open' : 'Not yet' }}</span>
+            <strong>{{ l.name }}</strong>
+            <span class="state">{{ l.state }}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band alt install" aria-labelledby="install-title">
       <div class="wrap">
-        <h2 id="install-title">Install from a USB stick</h2>
-        <p class="sub">No tools, no SSH, no opening the printer. Any AD5X on stock firmware will do, with or without zMod.</p>
+        <h2 id="install-title">Install on an AD5X</h2>
+        <p class="sub">From a USB stick, on stock firmware with or without zMod. No tools, no SSH.</p>
         <p class="risk">
-          Kiln OS replaces your printer’s firmware. It is an independent community project:
-          Flashforge has no part in it and does not endorse it. Installing it will likely void your
-          printer’s warranty. It is provided as is, without any warranty, and you use it at your own
-          risk. Before installing, read
-          <a :href="withBase('/docs/deviations-from-stock')">what changes from stock and how to go back</a>.
+          Kiln OS replaces your printer’s firmware and will likely void its warranty. It comes as is,
+          without any warranty: use it at your own risk. First read
+          <a :href="withBase('/docs/deviations-from-stock')">what changes and how to go back</a>.
         </p>
         <ol class="steps">
           <li v-for="s in steps" :key="s.title">
@@ -216,6 +179,23 @@ const steps = [
       </div>
     </section>
 
+    <section class="band" aria-labelledby="join-title">
+      <div class="wrap two">
+        <div>
+          <h2 id="join-title">Join in</h2>
+          <p>
+            Kiln OS is made by printer owners in their spare time. Questions, ideas and bug reports
+            are all welcome, and so are newcomers.
+          </p>
+        </div>
+        <ul class="kept">
+          <li><a href="https://discord.gg/nyAj7VY9Eh">Say hi on Discord</a></li>
+          <li><a :href="GITHUB">Follow the code on GitHub</a></li>
+          <li><a :href="withBase('/docs/plugin-first')">Write a plugin</a></li>
+          <li><a :href="`${DEV}/devices.md`">Port your printer</a></li>
+        </ul>
+      </div>
+    </section>
   </main>
 </template>
 
@@ -303,9 +283,7 @@ h1 {
   padding: clamp(56px, 8vw, 104px) 0;
   border-top: 1px solid var(--vp-c-divider);
 }
-.band.platform,
-.band.slots,
-.band.install {
+.band.alt {
   background: var(--vp-c-bg-alt);
 }
 h2 {
@@ -406,6 +384,52 @@ h2 {
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+/* Printers: three columns, a rule above each; the status is a word */
+.printers {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(32px, 5vw, 72px);
+  row-gap: 8px;
+  margin: 32px 0 24px;
+  padding: 0;
+}
+.printers li {
+  padding: 20px 0 12px;
+  border-top: 2px solid var(--vp-c-divider);
+}
+.printers li:first-child {
+  border-top-color: var(--vp-c-brand-1);
+}
+.printers h3 {
+  margin: 0;
+  font-family: var(--kiln-font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  color: var(--vp-c-text-1);
+}
+.band .printers p {
+  margin: 6px 0 10px;
+}
+.band .printers p.status {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--vp-c-text-1);
+}
+.printers .more {
+  display: inline-block;
+  padding: 4px 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* What changes: a definition list in two columns, rule above each term */
@@ -529,9 +553,13 @@ h2 {
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .printers {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @media (max-width: 640px) {
   .changes,
+  .printers,
   .steps {
     grid-template-columns: minmax(0, 1fr);
   }
