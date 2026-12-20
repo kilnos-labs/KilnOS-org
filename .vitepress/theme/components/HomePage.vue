@@ -79,6 +79,7 @@ const steps = [
         </p>
         <div class="actions">
           <a class="btn primary" :href="withBase('/docs/install')">Install on an AD5X</a>
+          <a class="btn secondary" href="/sim/" target="_self">Try it in your browser</a>
           <a class="btn secondary" href="#printers-title">See all printers</a>
         </div>
         <ReleaseStatus />

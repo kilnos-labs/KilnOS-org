@@ -30,7 +30,7 @@ export default defineConfig({
   description,
   cleanUrls: true,
   lastUpdated: false,
-  srcExclude: ['README.md', 'scripts/**', 'kiln-os/**'],
+  srcExclude: ['README.md', 'scripts/**', 'kiln-os/**', 'kiln-sim/**'],
   sitemap: { hostname: 'https://kilnos.org' },
   // the local search index is the one large chunk; it loads only when
   // search is opened
@@ -61,6 +61,9 @@ export default defineConfig({
       { text: 'Install', link: '/docs/install', activeMatch: '^/docs/install' },
       { text: 'Docs', link: '/docs/', activeMatch: '^/docs/(?!install)' },
       { text: 'Plugins', link: '/docs/plugins', activeMatch: '^/docs/plugin' },
+      // the simulator is its own page (built from kilnos-labs/kiln-sim into
+      // /sim/), loaded only when opened; target keeps the site's router off it
+      { text: 'Try it', link: '/sim/', target: '_self' },
       { text: 'Releases', link: `${GITHUB}/releases` },
     ],
 

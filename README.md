@@ -20,6 +20,17 @@ npm run preview
 
 `KILN_OS_DIR` points the build at another Kiln OS checkout.
 
+The printer simulator at `/sim/` is a separate page, built from
+[kilnos-labs/kiln-sim](https://github.com/kilnos-labs/kiln-sim) (the
+simulated printer only, without the emulated firmware) and copied in after
+the site's build, so the site's pages don't load it. Locally:
+
+```
+git clone --depth 1 https://github.com/kilnos-labs/kiln-sim kiln-sim
+(cd kiln-sim && npm ci && npm run build:site)
+cp -r kiln-sim/dist-site .vitepress/dist/sim   # after npm run build
+```
+
 `.github/workflows/pages.yml` builds and publishes the site with GitHub
 Pages on each push and daily (for docs changes). `public/CNAME` holds the
 domain.

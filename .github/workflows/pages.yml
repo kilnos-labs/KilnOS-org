@@ -33,12 +33,28 @@ jobs:
           sparse-checkout: |
             docs
             README.md
+      # the printer simulator, served at /sim/ as its own page (not part of
+      # the site's bundle): the simulated printer only, no emulated firmware
+      - name: Kiln printer simulator
+        uses: actions/checkout@v4
+        with:
+          repository: kilnos-labs/kiln-sim
+          path: kiln-sim
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            kiln-sim/package-lock.json
       - run: npm ci
       - run: npm run build
+      - name: Build the simulator
+        working-directory: kiln-sim
+        run: |
+          npm ci
+          npm run build:site
+          cp -r dist-site ../.vitepress/dist/sim
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .vitepress/dist
