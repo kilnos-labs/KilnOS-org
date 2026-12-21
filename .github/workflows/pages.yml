@@ -34,12 +34,21 @@ jobs:
             docs
             README.md
       # the printer simulator, served at /sim/ as its own page (not part of
-      # the site's bundle): the simulated printer only, no emulated firmware
+      # the site's bundle): the simulated printer only, no emulated firmware.
+      # /sim/ is the release (kiln-sim master); /sim-next/ is the development
+      # branch, for review before a release
       - name: Kiln printer simulator
         uses: actions/checkout@v4
         with:
           repository: kilnos-labs/kiln-sim
+          ref: master
           path: kiln-sim
+      - name: Kiln printer simulator, development
+        uses: actions/checkout@v4
+        with:
+          repository: kilnos-labs/kiln-sim
+          ref: development
+          path: kiln-sim-next
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -47,6 +56,7 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             kiln-sim/package-lock.json
+            kiln-sim-next/package-lock.json
       - run: npm ci
       - run: npm run build
       - name: Build the simulator
@@ -55,6 +65,14 @@ jobs:
           npm ci
           npm run build:site
           cp -r dist-site ../.vitepress/dist/sim
+      - name: Build the simulator, development
+        working-directory: kiln-sim-next
+        env:
+          SIM_BASE: /sim-next/
+        run: |
+          npm ci
+          npm run build:site
+          cp -r dist-site ../.vitepress/dist/sim-next
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .vitepress/dist

@@ -30,7 +30,7 @@ export default defineConfig({
   description,
   cleanUrls: true,
   lastUpdated: false,
-  srcExclude: ['README.md', 'scripts/**', 'kiln-os/**', 'kiln-sim/**'],
+  srcExclude: ['README.md', 'scripts/**', 'kiln-os/**', 'kiln-sim/**', 'kiln-sim-next/**'],
   sitemap: { hostname: 'https://kilnos.org' },
   // the local search index is the one large chunk; it loads only when
   // search is opened

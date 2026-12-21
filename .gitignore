@@ -5,3 +5,4 @@ docs/
 .vitepress/sidebar.json
 kiln-os/
 kiln-sim/
+kiln-sim-next/
