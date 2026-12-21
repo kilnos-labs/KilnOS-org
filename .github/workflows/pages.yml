@@ -69,7 +69,12 @@ jobs:
         working-directory: kiln-sim-next
         env:
           SIM_BASE: /sim-next/
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # HelixScreen's build (helix/README.md): the release helix/RELEASE names
+          if [ -f helix/RELEASE ]; then
+            gh release download "$(cat helix/RELEASE)" -R kilnos-labs/kiln-sim -D public/helix
+          fi
           npm ci
           npm run build:site
           cp -r dist-site ../.vitepress/dist/sim-next
