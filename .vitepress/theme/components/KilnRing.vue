@@ -4,8 +4,8 @@
 // it. The arcs draw in once on load, unless reduced motion is set.
 const parts = [
   { pos: 'tl', title: 'Plugins', text: 'From a tested catalog, or your own' },
-  { pos: 'tr', title: 'Mainline Klipper', text: 'On the host and on both boards' },
-  { pos: 'bl', title: 'Recovery system', text: 'Installs updates, makes backups' },
+  { pos: 'tr', title: 'Klipper', text: 'On the host and the printer’s boards' },
+  { pos: 'bl', title: 'Updates', text: 'Whole-system releases, from Fluidd' },
   { pos: 'br', title: 'Fluidd and HelixScreen', text: 'In the browser and on the panel' },
 ]
 </script>

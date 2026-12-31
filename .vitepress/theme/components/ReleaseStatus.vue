@@ -17,7 +17,7 @@ const stable = ref<Release | null>(null)
 const candidate = ref<Release | null>(null)
 
 const date = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  new Date(iso).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })
 
 onMounted(async () => {
   try {

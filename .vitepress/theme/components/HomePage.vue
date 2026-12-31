@@ -6,6 +6,8 @@ import ReleaseStatus from './ReleaseStatus.vue'
 const GITHUB = 'https://github.com/kilnos-labs/kiln-os'
 const DEV = `${GITHUB}/blob/development/docs`
 
+// Order: official first, then experimental, by maker and name. A printer goes
+// in here when its port is in the kiln-os repository (README, "Printers").
 const printers = [
   {
     name: 'Flashforge Adventurer 5X',
@@ -16,14 +18,26 @@ const printers = [
   {
     name: 'Flashforge Creator 5 and 5 Pro',
     status: 'Experimental',
-    text: 'Printing with all four tools on a test printer. No install files yet.',
+    text: 'A four-tool changer. Prints with all four tools on a test 5 Pro.',
     link: { href: `${DEV}/creator5/README.md`, label: 'Port notes' },
+  },
+  {
+    name: 'Flashforge Adventurer 5M and 5M Pro',
+    status: 'Experimental',
+    text: 'Runs beside Flashforge’s system. Prints on a test 5M; not tried on a 5M Pro yet.',
+    link: { href: `${DEV}/ad5m/README.md`, label: 'Port notes' },
   },
   {
     name: 'Elegoo Neptune 4 Max',
     status: 'Experimental',
-    text: 'Running on a test printer. No install files yet.',
+    text: 'Runs on a test printer, with updates its owner can turn on.',
     link: { href: `${DEV}/neptune4max/README.md`, label: 'Port notes' },
+  },
+  {
+    name: 'Snapmaker U1',
+    status: 'Experimental',
+    text: 'Four heads. Prints on a test printer, with Snapmaker’s system kept in the other slot.',
+    link: { href: `${DEV}/snapmakeru1/README.md`, label: 'Port notes' },
   },
 ]
 const changes = [
@@ -58,7 +72,7 @@ const layers = [
   { name: 'Linux kernel', state: 'Kiln’s own, built from source', open: true },
   { name: 'Recovery system and updater', state: 'Kiln’s own', open: true },
   { name: 'Boot loader', state: 'Flashforge’s by default; Kiln’s mainline U-Boot is opt-in', open: false },
-  { name: 'IFS firmware', state: 'Flashforge’s; Klipper firmware is in development', open: false },
+  { name: 'IFS firmware', state: 'Flashforge’s by default; Klipper firmware is opt-in', open: false },
 ]
 const steps = [
   { title: 'Save your configs', text: 'Download your config folder from Fluidd or Mainsail if you want to keep it.' },
@@ -74,8 +88,8 @@ const steps = [
       <div class="hero-text">
         <h1 id="hero-title">A whole open system for your 3D printer</h1>
         <p class="lede">
-          Kiln OS replaces your printer’s stock software, from the kernel to the touch screen, with
-          mainline Klipper, Fluidd and HelixScreen. It’s built in the open by a community of printer owners.
+          Kiln OS is an open operating system that puts Klipper, Fluidd and the HelixScreen touch
+          interface on your printer. It started on one Flashforge, and printer owners are bringing it to more.
         </p>
         <div class="actions">
           <a class="btn primary" :href="withBase('/docs/install')">Install on an AD5X</a>
@@ -102,7 +116,8 @@ const steps = [
           </li>
         </ul>
         <p>
-          Experimental ports aren’t ready for a printer you rely on. Own a printer that isn’t here?
+          Experimental ports have no install files yet and aren’t ready for a printer you rely on.
+          Own a printer that isn’t here?
           <a class="more" :href="`${DEV}/devices.md`">Bring Kiln OS to it with us</a>.
         </p>
       </div>
@@ -129,8 +144,8 @@ const steps = [
           <h2 id="plugins-title">Built for plugins</h2>
           <p>
             Notifications, timelapse, Spoolman, Happy Hare and more install from the touch screen.
-            The plugin API stays the same through every 1.x release, and updates leave your
-            plugins, configs and prints alone.
+            Some are made for one printer, others work on several. What the plugin API offers stays
+            through every 1.x release, and updates keep your plugins, settings and prints.
           </p>
         </div>
         <ul class="kept">
@@ -146,12 +161,13 @@ const steps = [
           <h2 id="open-title">Open, top to bottom</h2>
           <p>
             Everything Kiln OS ships is open source, so you can see what your printer does and
-            change it. On the AD5X, two pieces still come from Flashforge, and open ones are on the way.
+            change it. How much of the maker’s own software stays differs by printer. On the AD5X, two
+            pieces are Flashforge’s by default, and you can already opt in to open ones.
           </p>
         </div>
         <ul class="layers" aria-label="What runs on the AD5X, and whether it is open source">
           <li v-for="l in layers" :key="l.name" :class="{ pending: !l.open }">
-            <span class="badge">{{ l.open ? 'Open' : 'Not yet' }}</span>
+            <span class="badge">{{ l.open ? 'Open' : 'Opt-in' }}</span>
             <strong>{{ l.name }}</strong>
             <span class="state">{{ l.state }}</span>
           </li>
@@ -162,7 +178,7 @@ const steps = [
     <section class="band alt install" aria-labelledby="install-title">
       <div class="wrap">
         <h2 id="install-title">Install on an AD5X</h2>
-        <p class="sub">From a USB stick, on stock firmware with or without zMod. No tools, no SSH.</p>
+        <p class="sub">From a USB stick, on stock firmware with or without zMod. No tools, no SSH. The install files are for the AD5X only.</p>
         <p class="risk">
           Kiln OS replaces your printer’s firmware and will likely void its warranty. It comes as is,
           without any warranty: use it at your own risk. First read
@@ -387,11 +403,12 @@ h2 {
   text-underline-offset: 0.2em;
 }
 
-/* Printers: three columns, a rule above each; the status is a word */
+/* Printers: the official one across the top, the ports in two columns, a rule
+   above each; the status is a word */
 .printers {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: clamp(32px, 5vw, 72px);
   row-gap: 8px;
   margin: 32px 0 24px;
@@ -402,6 +419,7 @@ h2 {
   border-top: 2px solid var(--vp-c-divider);
 }
 .printers li:first-child {
+  grid-column: 1 / -1;
   border-top-color: var(--vp-c-brand-1);
 }
 .printers h3 {
@@ -553,9 +571,6 @@ h2 {
   }
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .printers {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 640px) {

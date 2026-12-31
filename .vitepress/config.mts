@@ -21,7 +21,7 @@ const contrast = {
   },
 }
 const description =
-  'Kiln OS is an open operating system for 3D printers: mainline Klipper, Fluidd and a modern touch screen, with a recovery system always on board. Released for the Flashforge Adventurer 5X; more printers are on the way. An independent community project, not affiliated with any printer maker.'
+  'Kiln OS is an open operating system for 3D printers: Klipper, Fluidd and a modern touch screen. Released for the Flashforge Adventurer 5X, with experimental ports for more Flashforge, Elegoo and Snapmaker printers. An independent community project, not affiliated with any printer maker.'
 
 export default defineConfig({
   lang: 'en-US',
@@ -58,7 +58,7 @@ export default defineConfig({
     siteTitle: 'Kiln OS',
 
     nav: [
-      { text: 'Install', link: '/docs/install', activeMatch: '^/docs/install' },
+      { text: 'Install (AD5X)', link: '/docs/install', activeMatch: '^/docs/install' },
       { text: 'Docs', link: '/docs/', activeMatch: '^/docs/(?!install)' },
       { text: 'Plugins', link: '/docs/plugins', activeMatch: '^/docs/plugin' },
       // the simulator is its own page (built from kilnos-labs/kiln-sim into
@@ -93,7 +93,7 @@ export default defineConfig({
 
     footer: {
       message:
-        'Kiln OS is an independent community project. It is not affiliated with, endorsed by or sponsored by Flashforge, Elegoo or any other printer maker. Their names and their printers’ names are trademarks of their owners, used here only to name the printers Kiln OS runs on. Free software under the GNU GPL v3, provided as is, without warranty: use at your own risk.',
+        'Kiln OS is an independent community project. It is not affiliated with, endorsed by or sponsored by Flashforge, Elegoo, Snapmaker or any other printer maker. Their names and their printers’ names are trademarks of their owners, used here only to name the printers Kiln OS runs on. Free software under the GNU GPL v3, provided as is, without warranty: use at your own risk.',
       copyright: 'Kiln OS contributors',
     },
   },

@@ -2,8 +2,8 @@
 
 The website of [Kiln OS](https://github.com/kilnos-labs/kiln-os), an open
 operating system for 3D printers (released for the Flashforge Adventurer 5X;
-the Creator 5 and the Elegoo Neptune 4 Max are experimental): a VitePress
-site (Vue) with a home page of its own and the Kiln OS documentation.
+the Flashforge Creator 5 and Adventurer 5M, the Elegoo Neptune 4 Max and the
+Snapmaker U1 are experimental): a VitePress site (Vue) with a home page of its own and the Kiln OS documentation.
 
 The documentation is not kept here. It is Kiln OS's `docs/`, copied in at
 build time by `scripts/sync-docs.mjs`: links to files outside `docs/` go to
@@ -42,5 +42,5 @@ status, which asks GitHub's API in the browser. Every text colour meets WCAG
 2.2 AA (4.5:1) in both themes; code-theme colours below that are swapped at
 build time (`config.mts`, `SWAP`).
 
-Not affiliated with or endorsed by Flashforge, Elegoo or any other printer
-maker. Their names and their printers' names are their trademarks.
+Not affiliated with or endorsed by Flashforge, Elegoo, Snapmaker or any
+other printer maker. Their names and their printers' names are their trademarks.
