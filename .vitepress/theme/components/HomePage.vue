@@ -51,7 +51,7 @@ const printers = [
 const changes = [
   {
     title: 'Open Klipper, top to bottom',
-    text: 'Both boards run mainline Klipper, and Kiln OS flashes them for you. The host is Kiln’s own, written in Rust, and Klipper’s Python host takes over when your setup needs it.',
+    text: 'Standard Klipper with Kiln patches on both boards, which Kiln OS flashes for you. The host is a Rust version of Klipper’s by default, and standard Klipper with Kiln patches takes over when your setup needs it.',
   },
   {
     title: 'Updates in a click',
@@ -76,7 +76,7 @@ const changes = [
 ]
 const layers = [
   { name: 'Touch screen and web interface', state: 'HelixScreen, Fluidd and Moonraker', open: true },
-  { name: 'Klipper', state: 'Mainline on the boards; Kiln’s Rust host, or Klipper’s own', open: true },
+  { name: 'Klipper', state: 'Standard Klipper with Kiln patches; the host is a Rust version by default', open: true },
   { name: 'Linux kernel', state: 'Kiln’s own, built from source', open: true },
   { name: 'Recovery system and updater', state: 'Kiln’s own', open: true },
   { name: 'Boot loader', state: 'Flashforge’s by default, and its kernel hands over to Kiln’s; Kiln’s mainline U-Boot is opt-in', open: false },
