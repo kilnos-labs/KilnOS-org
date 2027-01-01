@@ -50,8 +50,8 @@ const printers = [
 ]
 const changes = [
   {
-    title: 'Mainline Klipper, top to bottom',
-    text: 'The host and both boards run current mainline Klipper, and Kiln OS flashes the boards for you.',
+    title: 'Open Klipper, top to bottom',
+    text: 'Both boards run mainline Klipper, and Kiln OS flashes them for you. The host is Kiln’s own, written in Rust, and Klipper’s Python host takes over when your setup needs it.',
   },
   {
     title: 'Updates in a click',
@@ -76,10 +76,10 @@ const changes = [
 ]
 const layers = [
   { name: 'Touch screen and web interface', state: 'HelixScreen, Fluidd and Moonraker', open: true },
-  { name: 'Klipper', state: 'Mainline, on the host and the boards', open: true },
+  { name: 'Klipper', state: 'Mainline on the boards; Kiln’s Rust host, or Klipper’s own', open: true },
   { name: 'Linux kernel', state: 'Kiln’s own, built from source', open: true },
   { name: 'Recovery system and updater', state: 'Kiln’s own', open: true },
-  { name: 'Boot loader', state: 'Flashforge’s by default; Kiln’s mainline U-Boot is opt-in', open: false },
+  { name: 'Boot loader', state: 'Flashforge’s by default, and its kernel hands over to Kiln’s; Kiln’s mainline U-Boot is opt-in', open: false },
   { name: 'IFS firmware', state: 'Flashforge’s by default; Klipper firmware is opt-in', open: false },
 ]
 const steps = [
@@ -169,8 +169,9 @@ const steps = [
           <h2 id="open-title">Open, top to bottom</h2>
           <p>
             Everything Kiln OS ships is open source, so you can see what your printer does and
-            change it. How much of the maker’s own software stays differs by printer. On the AD5X, two
-            pieces are Flashforge’s by default, and you can already opt in to open ones.
+            change it. How much of the maker’s own software stays differs by printer. On the AD5X,
+            Flashforge’s software still starts the printer and runs the IFS by default, and you can already
+            opt in to open replacements.
           </p>
         </div>
         <ul class="layers" aria-label="What runs on the AD5X, and whether it is open source">
