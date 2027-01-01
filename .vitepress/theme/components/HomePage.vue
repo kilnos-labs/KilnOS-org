@@ -4,10 +4,12 @@ import KilnRing from './KilnRing.vue'
 import ReleaseStatus from './ReleaseStatus.vue'
 
 const GITHUB = 'https://github.com/kilnos-labs/kiln-os'
-const DEV = `${GITHUB}/blob/development/docs`
+// the released docs of the pages that aren't on this site
+const DOCS = `${GITHUB}/blob/main/docs`
 
 // Order: official first, then experimental, by maker and name. A printer goes
-// in here when its port is in the kiln-os repository (README, "Printers").
+// in here when its port is in the kiln-os repository (README, "Printers");
+// what each text says is in its guide and in the release notes.
 const printers = [
   {
     name: 'Flashforge Adventurer 5X',
@@ -18,26 +20,32 @@ const printers = [
   {
     name: 'Flashforge Creator 5 and 5 Pro',
     status: 'Experimental',
-    text: 'A four-tool changer. Prints with all four tools on a test 5 Pro.',
-    link: { href: `${DEV}/creator5/README.md`, label: 'Port notes' },
+    text: 'Prints with all four tools on a test 5 Pro. Nobody has tried the release’s install files on a printer yet.',
+    link: { href: `${DOCS}/creator5/first-install.md`, label: 'Install guide' },
   },
   {
     name: 'Flashforge Adventurer 5M and 5M Pro',
     status: 'Experimental',
     text: 'Runs beside Flashforge’s system. Prints on a test 5M; not tried on a 5M Pro yet.',
-    link: { href: `${DEV}/ad5m/README.md`, label: 'Port notes' },
+    link: { href: `${DOCS}/ad5m/README.md`, label: 'Install guide' },
   },
   {
-    name: 'Elegoo Neptune 4 Max',
+    name: 'FLSUN T1 Pro and V400',
     status: 'Experimental',
-    text: 'Runs on a test printer, with updates its owner can turn on.',
-    link: { href: `${DEV}/neptune4max/README.md`, label: 'Port notes' },
+    text: 'Runs from a microSD card, and FLSUN’s system stays on the printer. Not for the regular T1.',
+    link: { href: `${DOCS}/flsun/install.md`, label: 'Install guide' },
   },
   {
     name: 'Snapmaker U1',
     status: 'Experimental',
-    text: 'Four heads. Prints on a test printer, with Snapmaker’s system kept in the other slot.',
-    link: { href: `${DEV}/snapmakeru1/README.md`, label: 'Port notes' },
+    text: 'Keeps Snapmaker’s system in the other slot. Not for the newer main board with a GD32H757 chip.',
+    link: { href: `${DOCS}/snapmakeru1/install.md`, label: 'Install guide' },
+  },
+  {
+    name: 'Elegoo Neptune 4 Max',
+    status: 'Experimental',
+    text: 'Runs on a test printer. Releases have its update file, but no first-install file yet.',
+    link: { href: `${DOCS}/neptune4max/README.md`, label: 'Port notes' },
   },
 ]
 const changes = [
@@ -116,9 +124,9 @@ const steps = [
           </li>
         </ul>
         <p>
-          Experimental ports have no install files yet and aren’t ready for a printer you rely on.
-          Own a printer that isn’t here?
-          <a class="more" :href="`${DEV}/devices.md`">Bring Kiln OS to it with us</a>.
+          Each experimental port was tested on one printer so far. Don’t use one on a printer you rely on.
+          Read the whole guide first: it says what was tried and how to go back. Own a printer that isn’t here?
+          <a class="more" :href="withBase('/docs/devices')">Bring Kiln OS to it with us</a>.
         </p>
       </div>
     </section>
@@ -178,7 +186,7 @@ const steps = [
     <section class="band alt install" aria-labelledby="install-title">
       <div class="wrap">
         <h2 id="install-title">Install on an AD5X</h2>
-        <p class="sub">From a USB stick, on stock firmware with or without zMod. No tools, no SSH. The install files are for the AD5X only.</p>
+        <p class="sub">From a USB stick, on stock firmware with or without zMod. No tools, no SSH. These steps and files are for the AD5X only.</p>
         <p class="risk">
           Kiln OS replaces your printer’s firmware and will likely void its warranty. It comes as is,
           without any warranty: use it at your own risk. First read
@@ -209,7 +217,7 @@ const steps = [
           <li><a href="https://discord.gg/nyAj7VY9Eh">Say hi on Discord</a></li>
           <li><a :href="GITHUB">Follow the code on GitHub</a></li>
           <li><a :href="withBase('/docs/plugin-first')">Write a plugin</a></li>
-          <li><a :href="`${DEV}/devices.md`">Port your printer</a></li>
+          <li><a :href="withBase('/docs/devices')">Port your printer</a></li>
         </ul>
       </div>
     </section>
